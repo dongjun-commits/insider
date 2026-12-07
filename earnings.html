@@ -23,7 +23,7 @@ th.srt{cursor:pointer} th.srt:hover{color:#1d1d1f}
 </style></head><body><div class="wrap">
 <nav><a href="index.html">임원·주요주주 장내매매</a><a href="capex.html">증설·시설투자</a><a class="on" href="earnings.html">실적 스크리닝</a><a href="cash.html">🧪 현금 분석(실험)</a></nav>
 <h1 style="margin-top:14px">실적 스크리닝</h1>
-<div class="muted">최신 분기 2026년 3분기 (정기보고서 2521개사, 비교: 전 분기 2026년 2분기 · 전년 동기) · 잠정실적 공시 누적 528건 · 생성 2026-12-07 19:42</div>
+<div class="muted">최신 분기 2026년 3분기 (정기보고서 2521개사, 비교: 전 분기 2026년 2분기 · 전년 동기) · 잠정실적 공시 누적 528건 · 생성 2026-12-07 20:05</div>
 <div class="cards">
 <div class='card'><div class='muted'>① 매출·영업이익 고성장</div><div class='big'>343곳</div><div class='muted'>매출 YoY +15%↑ & 영업 YoY +15%↑</div></div>
 <div class='card'><div class='muted'>② 전 분기보다 동시 증가</div><div class='big'>123곳</div><div class='muted'>매출·영업 QoQ 각 +15%↑</div></div>
@@ -126,7 +126,7 @@ preset({g_s:[15],g_o:[15]});
 let CH=null,CJ=null,CC=null,CV="q";
 async function openChart(code){CC=code;$('cm').style.display='flex';
 if(!window.Chart){await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
-if(!CJ){$('ct').textContent='불러오는 중...';CJ=await (await fetch('earnings_chart.json?v=202612071942',{cache:'no-cache'})).json()}
+if(!CJ){$('ct').textContent='불러오는 중...';CJ=await (await fetch('earnings_chart.json?v=202612072005',{cache:'no-cache'})).json()}
 draw()}
 function draw(){const d=CJ[CC];if(!d)return;const x=D.find(z=>z.c==CC)||{};
 $('ct').innerHTML='<b>'+d.n+'</b> <span class=muted>'+CC+' · 시총 '+(x.mc?W(x.mc*1e8):'-')+' · PER '+(x.per??'-')+' · PBR '+(x.pbr??'-')+'</span>';

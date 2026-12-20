@@ -23,7 +23,7 @@ th.srt{cursor:pointer} th.srt:hover{color:#1d1d1f}
 </style></head><body><div class="wrap">
 <nav><a href="index.html">임원·주요주주 장내매매</a><a href="capex.html">증설·시설투자</a><a class="on" href="earnings.html">실적 스크리닝</a><a href="cash.html">🧪 현금 분석(실험)</a></nav>
 <h1 style="margin-top:14px">실적 스크리닝</h1>
-<div class="muted">최신 분기 2026년 3분기 (정기보고서 2525개사, 비교: 전 분기 2026년 2분기 · 전년 동기) · 잠정실적 공시 누적 536건 · 생성 2026-12-19 19:13</div>
+<div class="muted">최신 분기 2026년 3분기 (정기보고서 2525개사, 비교: 전 분기 2026년 2분기 · 전년 동기) · 잠정실적 공시 누적 536건 · 생성 2026-12-20 19:01</div>
 <div class="cards">
 <div class='card'><div class='muted'>① 매출·영업이익 고성장</div><div class='big'>344곳</div><div class='muted'>매출 YoY +15%↑ & 영업 YoY +15%↑</div></div>
 <div class='card'><div class='muted'>② 전 분기보다 동시 증가</div><div class='big'>123곳</div><div class='muted'>매출·영업 QoQ 각 +15%↑</div></div>
@@ -81,7 +81,7 @@ const F=[["성장",[["g_s","매출 성장률","%"],["g_o","영업이익 성장�
 ["수익성",[["gm","매출총이익률","%"],["om","영업이익률","%"],["ptm","세전순이익률","%"],["nm","순이익률","%"],["roe","ROE","%"],["roa","ROA","%"],["roic","ROIC","%"],["sga","판관비율","%"],["mp","영업이익률 변화(YoY)","%p"]]],
 ["건전성",[["eqr","자기자본비율","%"],["debt","부채비율","%"],["cr","유동비율","%"],["qr","당좌비율","%"],["fr","고정비율","%"]]],
 ["효율·현금",[["art","매출채권 회전율","회"],["invt","재고자산 회전율","회"],["ato","총자산 회전율","회"],["ccc","현금 회전일수","일"],["ccr","현금전환비율(CCR)","%"]]],
-["가치 (주가 2026-12-19)",[["mc","시가총액","억"],["per","PER","배"],["pbr","PBR","배"],["peg","PEG","배"]]]];
+["가치 (주가 2026-12-20)",[["mc","시가총액","억"],["per","PER","배"],["pbr","PBR","배"],["peg","PEG","배"]]]];
 const ALL=Object.fromEntries(F.flatMap(g=>g[1]).map(x=>[x[0],x]));
 const DEF=["g_s","g_o","om","roe","debt"];
 const BDESC={q:"2026년 3분기 분기 값 (YoY 비교, 회전율·ROE는 1년 환산)",t:"최근 4분기 합계 (직전 4분기 대비 성장률)",y:"최근 3개 사업연도 평균 (성장률은 연평균 CAGR)"};
@@ -127,8 +127,8 @@ let CH=null,CJ=null,CC=null,CV="q";
 async function openChart(code){CC=code;$('cm').style.display='flex';
 if(!window.Chart){await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 if(!CJ){$('ct').textContent='불러오는 중...';try{
-if(location.protocol=='file:'){if(!window.CHART_DATA)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='earnings_chart.js?v=202612191913';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});CJ=window.CHART_DATA}
-else CJ=await (await fetch('earnings_chart.json?v=202612191913',{cache:'no-cache'})).json()}catch(e){$('ct').textContent='그래프 자료를 불러오지 못했어요. 새로고침한 뒤 다시 눌러 주세요.';return}}
+if(location.protocol=='file:'){if(!window.CHART_DATA)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='earnings_chart.js?v=202612201901';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});CJ=window.CHART_DATA}
+else CJ=await (await fetch('earnings_chart.json?v=202612201901',{cache:'no-cache'})).json()}catch(e){$('ct').textContent='그래프 자료를 불러오지 못했어요. 새로고침한 뒤 다시 눌러 주세요.';return}}
 draw()}
 function draw(){if(!CJ)return;const d=CJ[CC];if(!d)return;const x=D.find(z=>z.c==CC)||{};
 $('ct').innerHTML='<b>'+d.n+'</b> <span class=muted>'+CC+' · 시총 '+(x.mc?W(x.mc*1e8):'-')+' · PER '+(x.per??'-')+' · PBR '+(x.pbr??'-')+'</span>';
